@@ -1,3 +1,7 @@
 .claude
 output
 .ipynb_checkpoints
+
+# Large point cloud files — distribute via GitHub Releases instead
+*.las
+*.laz
