@@ -11,7 +11,7 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postCreateCommand": "gh release download v1.0 --repo solomonsealed/las2obj --pattern 'canada_place.las' --dir /workspaces/las2obj",
+  "postCreateCommand": "wget -q --show-progress -O /workspaces/las2obj/canada_place.las https://github.com/solomonsealed/las2obj/releases/download/v1.0/canada_place.las",
   "postStartCommand": "jupyter lab --notebook-dir=/workspaces/las2obj",
   "customizations": {
     "vscode": {
