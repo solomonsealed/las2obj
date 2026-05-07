@@ -1,0 +1,16 @@
+services:
+  notebook:
+    build: .
+    ports:
+      - "8888:8888"
+    volumes:
+      # Notebook and project files (read-write — edits persist on host)
+      - .:/notebook
+      # LAS files from both known locations (read-only)
+      - /home/solomon/Downloads/whangarei:/data/whangarei:ro
+      - /home/solomon/Downloads/hope:/data/hope:ro
+      # Shared land-polygon cache so the ~300 MB download isn't repeated
+      - /home/solomon/.las2obj:/root/.las2obj
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
